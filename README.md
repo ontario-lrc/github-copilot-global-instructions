@@ -32,22 +32,29 @@ AODA/IASR and ODAS applicability must be determined from the organisation, servi
 
 ## Installation
 
-Copy `*.instructions.md` files into the personal Copilot instructions directory:
+### Windows
 
-- Windows: `%USERPROFILE%\.copilot\instructions`
-- macOS/Linux: `~/.copilot/instructions`
+Use the [Windows instructions installer (`install.bat`)](./install.bat) to make these instructions available without copying them. It creates a junction (a folder link) to the checkout, so keep the checkout in place.
 
-### Windows PowerShell
+**Warning:** If `%USERPROFILE%\.copilot\instructions` is a real folder, replacing it permanently deletes the folder and everything in it. Review and back up any custom instruction files before agreeing to replace it. If the path is already a junction or another reparse point, only the link is removed.
 
-```powershell
-$source = (Get-Location).Path
-$destination = Join-Path $HOME '.copilot\instructions'
-New-Item -ItemType Directory -Force -Path $destination | Out-Null
-Get-ChildItem -LiteralPath $source -Filter '*.instructions.md' -File |
-    Copy-Item -Destination $destination -Force
-```
+#### Install the instructions
 
-Do not copy this README into the instructions directory. Review local edits before overwriting matching files. `ontario-web-standard.instructions.md` must be attached manually for relevant tasks.
+1. Make sure `%USERPROFILE%\.copilot` already exists; the installer does not create it.
+2. Run `install.bat` from the checkout. The installer uses your Windows profile and does not ask for a username.
+3. Check that the displayed **Link** is `%USERPROFILE%\.copilot\instructions` and **Target** is the folder containing `install.bat`. Choose `1` (**Add junction**) if both paths are correct; otherwise, choose `3` (**Cancel**).
+4. If the link path already exists, choose `N` to cancel or `Y` to replace it after reviewing the warning above.
+
+#### Uninstall the instructions
+
+1. Run `install.bat` again and choose `2` (**Remove junction**).
+2. Choose `Y` to confirm or `N` to cancel. This removes the junction but keeps the target files. The installer refuses to remove a real folder. Choose `3` (**Cancel**) at the menu to exit without changes.
+
+### macOS and Linux
+
+Manually copy the `*.instructions.md` files into `~/.copilot/instructions`. Do not copy this README into the instructions directory. Review local edits before overwriting files with matching names.
+
+`ontario-web-standard.instructions.md` must be attached manually for relevant tasks.
 
 ## Companion repositories
 
